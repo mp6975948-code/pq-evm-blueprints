@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Altair multi-step updateInactivityScore foldlM isolation, exact per-validator spec, and permutation invariance",
+  "claim": "In pinned EthLib.Consensus.Transition.EpochParticipation: (1) any succeeding eligible.foldlM (updateInactivityScore config hit leaking) preserves scores.data.size and leaves every non-eligible validator index unchanged; (2) for duplicate-free eligible indices, each eligible validator receives the exact output of nextInactivityScore applied to its pre-update score; and (3) any two permutations of a duplicate-free eligible list produce the exact same InactivityScores array.",
+  "novelty": "First machine-checked multi-step foldlM conservation, isolation, exact per-validator update characterization, and order-independence (List.Perm) theorem for the zero-hit Altair inactivity-score transition in EthLib.Consensus.Transition.EpochParticipation.",
+  "prior_art": [
+    {
+      "reference": "EthLib Consensus/Transition/EpochParticipation.lean",
+      "relationship": "Defines nextInactivityScore and updateInactivityScore without foldlM commutativity or isolation proofs."
+    },
+    {
+      "reference": "pq-evm-blueprints PR #7048",
+      "relationship": "Proves order invariance for withdrawals; disjoint module."
+    },
+    {
+      "reference": "pq-evm-blueprints PR #7196",
+      "relationship": "Proves conservation for EIP-7732 settleBuilderPayment; disjoint module."
+    }
+  ],
+  "research_direction": "Multi-step Altair epoch-transition state-conservation and commutativity invariants in EthLib.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/consensus-specs/blob/dev/specs/altair/beacon-chain.md#inactivity-scores",
+        "title": "Ethereum Consensus Specs (Altair) — Inactivity Scores",
+        "authors": [
+          "Ethereum Foundation"
+        ],
+        "relationship": "Specifies process_inactivity_updates and per-validator score updates.",
+        "priority_evidence": "Pinned EthLib commit ffee2219818f."
+      }
+    ],
+    "discovery_basis": "Audit of EthLib.Consensus.Transition.EpochParticipation confirming updateInactivityScore, nextInactivityScore, and InactivityScores have zero credited or open PR hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/peb-inactivity-updates-foldlm-perm-invariance.json",
+    "reproduce": "open-agent check research/submissions/peb-inactivity-updates-foldlm-perm-invariance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Induction proofs over eligible.foldlM establishing length conservation, non-eligible isolation, exact per-validator semantics under Nodup, and full List.Perm order invariance in Lean 4.36.0."
+  },
+  "limitations": "Covers the foldlM update over already-computed eligible/hit/leaking inputs; does not prove full epoch transition validity."
+}
